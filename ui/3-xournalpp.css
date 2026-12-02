@@ -1,0 +1,327 @@
+/*
+ * Backup before modifying
+ *
+ *
+ *  Try running Xournal++ like this:    GTK_DEBUG=interactive  xournalpp
+ *
+ *  See: https://wiki.gnome.org/action/show/Projects/GTK/Inspector
+ */
+
+#pdfFloatingToolGrid {
+    padding: 7px;
+}
+
+/*Style the Floating Toolbox!*/
+#floatingToolbox > box,
+#pdfFloatingToolGrid {
+	background-color: white;
+	border-radius: 12px;
+
+	box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.4);
+
+	/* Add a margin. If we don't have this, Gtk clips the shadow!  */
+	margin: 7px;
+}
+
+#floatingToolbox box toolbar {
+	background-color: rgba(255, 255, 255, 0);
+}
+
+#floatingToolbox button {
+	background-color: rgba(255, 255, 255, 0.8);
+	border-radius: 12px;
+}
+
+#pdfFloatingToolGrid button {
+	background: rgba(255, 255, 255, 0.8);
+	border: 12px;
+}
+
+#pdfFloatingToolGrid button:hover {
+	border-radius: 12px;
+	background: rgba(245, 245, 245, 0.8);
+	box-shadow: inset 0px 0px 2px gray;
+}
+
+/*
+	Use :checked for a selected ToggleButton.
+	See https://stackoverflow.com/questions/39824345/use-css-to-style-gtktogglebutton-depending-on-the-state
+*/
+#floatingToolbox button:checked {
+	/*background-color: lightblue;*/
+	border-color: lightblue;
+	box-shadow: inset 0px 0px 3px lightblue;
+
+	transition: background-color 0.5s ease, border-color 0.5s ease, margin 0.3s ease;
+}
+
+#floatingToolbox toolbar,
+#pdfFloatingToolGrid button {
+    /*
+      The Adaptia GTK theme adds box-shadows to toolbars.
+      Remove them to avoid horizontal lines that extend outside
+      the edge of the floating toolbox.
+     */
+
+    box-shadow: none;
+}
+
+window.darkMode #floatingToolbox button,
+window.darkMode #pdfFloatingToolGrid button {
+	background: rgba(55, 53, 53, 0.5);
+	border: none;
+}
+
+window.darkMode #floatingToolbox button:checked {
+	background: rgba(85, 85, 95, 0.1);
+	border-color: lightblue;
+	box-shadow: 0px 0px 3px lightblue;
+}
+
+window.darkMode #floatingToolbox > box,
+window.darkMode #pdfFloatingToolGrid  {
+	background-color: black;
+
+	/*
+	  Lighter gray shadow for better contrast on dark
+	  backgrounds.
+	*/
+	box-shadow: 0px 0px 5px rgba(90, 90, 90, 0.7);
+}
+
+/* Add additional padding and a border to make editing toolbars easier. */
+toolbar.editing {
+	padding-top: 4px;
+	padding-bottom: 4px;
+
+	border: 4px dashed orange;
+	border-radius: 3px;
+
+	box-shadow: inset -2px -2px 8px orange;
+}
+
+/*Fix ugly Background drop down button
+ *
+ * We need to select the button beside two labels or we will affect
+ * the pen tool when in FloatingToolbox (and can't see activation highlight).
+ *
+ * Ideally we will give name properties to all of the widgets created in
+ * code as well as specifying names in glade files.
+ *
+ * Note: in glade files, property with name="name". i.e. <property name="name">floatingToolbox</property>
+ */
+
+
+toolitem > box > label+label+button
+{
+	border-width:0;
+	box-shadow:none;
+	background-image:none;
+}
+
+toolbar button,
+popover.toolbar button {
+  padding:3px;
+}
+
+.orientationFormatBox > button > widget > box > image {
+	margin-left: 3px;
+	margin-right: 3px;
+}
+
+toolbar button:not(:checked):not(:active):not(:hover),
+popover.toolbar button:not(:checked):not(:active):not(:hover){
+  border-color:transparent;
+  box-shadow:none;
+  background-color:transparent;
+  background-image:none;
+}
+
+radiobutton.invisible radio {
+  color:transparent;
+  background-color:transparent;
+  background-image:none;
+  outline-style:none;
+  border-style:none;
+  box-shadow:none;
+}
+
+/* A spacer is a transparent separator with expand == true */
+separator.spacer {
+  color:transparent;
+  background-color:transparent;
+  background-image:none;
+  outline-style:none;
+  border-style:none;
+  box-shadow:none;
+}
+
+/*  If you want to change the size of toolbar buttons try these:
+*   All toolbars:
+*/
+
+/*
+toolbar button
+{
+	padding: 2
+}
+*/
+
+
+
+/* Or for individual toolbars: tbLeft1 tbLeft2 tbTop1 tbTop2 tbBottom1 tbFloat4 etc:
+ */
+
+/*
+#tbLeft2 button
+{
+	padding: 2
+}
+*/
+
+
+/*
+Labels for subsections of the Settings dialog
+*/
+notebook frame>label {
+    color: #666;
+    font-weight: bold;
+}
+
+menubar, toolbar {
+    -GtkWidget-window-dragging: false
+}
+
+label.setting-button-indicator {
+    border: 1px solid gray;
+    border-radius: 3px;
+    margin: 1px;
+    padding: 2px;
+}
+
+label.setting-button-indicator.pressed {
+    background-color: red;
+}
+
+label.setting-touch-indicator {
+    border: none;
+    background: radial-gradient(circle at center, alpha(gray,.7) 0%, alpha(gray,.7) 20%, alpha(gray, .1) 60%, alpha(gray, 0.) 100%);
+    border-radius: 50%;
+    margin: 1px;
+    padding: 10px;
+}
+label.setting-touch-indicator.pressed {
+    background: radial-gradient(circle at center, red 0%, red 20%, alpha(red, .1) 60%, alpha(red, 0.) 100%);
+}
+
+image.flying-icon {
+    padding: 0px;
+    margin: 1px;  /* Avoids graphical artifacts when moving those icons around... */
+}
+
+image.flying-icon.TL {
+    border-radius: 50% 50% 0% 50%;
+}
+image.flying-icon.TR {
+    border-radius: 50% 50% 50% 0%;
+}
+
+/* ===== Study redesign: modern flat look for PDF writing ===== */
+@define-color study_accent #3b5bdb;
+@define-color study_accent_soft #e7ecff;
+@define-color study_bar #ffffff;
+@define-color study_line #e3e7ee;
+@define-color study_side #f3f5f9;
+
+window#mainWindow, window {
+    background-color: #eef1f6;
+}
+
+menubar {
+    background-color: @study_bar;
+    border-bottom: 1px solid @study_line;
+    padding: 2px 6px;
+    box-shadow: none;
+}
+menubar > menuitem {
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin: 2px 1px;
+}
+menubar > menuitem:hover {
+    background-color: @study_accent_soft;
+    color: @study_accent;
+}
+
+#tbTop1, #tbTop2, #tbBottom1, #tbBottom2, #tbLeft1, #tbLeft2, #tbRight1, #tbRight2 {
+    background-color: @study_bar;
+    box-shadow: none;
+    border: none;
+    padding: 3px 8px;
+}
+#tbTop1 { border-bottom: 1px solid @study_line; }
+#tbTop2 { border-bottom: 1px solid @study_line; padding-top: 6px; padding-bottom: 6px; }
+#tbBottom1 { border-top: 1px solid @study_line; padding: 4px 12px; }
+
+toolbar toolbutton button,
+toolbar toggletoolbutton button,
+toolbar toolitem > button,
+toolbar toolitem > box > button {
+    border: 1px solid transparent;
+    background-image: none;
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 10px;
+    padding: 3px 4px;
+    margin: 0 1px;
+    min-height: 28px;
+    min-width: 26px;
+    transition: background-color 120ms ease;
+}
+toolbar toolbutton button:hover,
+toolbar toggletoolbutton button:hover,
+toolbar toolitem > button:hover,
+toolbar toolitem > box > button:hover {
+    background-color: #f0f2f7;
+}
+toolbar toggletoolbutton button:checked,
+toolbar toolitem > button:checked,
+toolbar toolitem > box > button:checked {
+    background-color: @study_accent_soft;
+    border-color: #c3cffb;
+    color: @study_accent;
+}
+toolbar separator {
+    min-width: 1px;
+    margin: 6px 4px;
+    background-color: @study_line;
+}
+
+/* side panel */
+#sidebar {
+    background-color: @study_side;
+    border-right: 1px solid @study_line;
+}
+#sidebar button {
+    border-radius: 9px;
+    background-image: none;
+    box-shadow: none;
+    border: 1px solid transparent;
+}
+#sidebar button:checked {
+    background-color: @study_accent_soft;
+    border-color: #c3cffb;
+}
+#sidebar list, #sidebar treeview, #sidebar viewport {
+    background-color: @study_side;
+}
+
+/* status bar */
+#statusbar {
+    background-color: @study_bar;
+    border-top: 1px solid @study_line;
+    padding: 2px 10px;
+}
+#searchBar { background-color: @study_bar; border-bottom: 1px solid @study_line; }
+
+scrollbar slider { min-width: 8px; min-height: 8px; border-radius: 6px; }

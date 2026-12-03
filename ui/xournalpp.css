@@ -358,3 +358,24 @@ scrollbar slider { min-width: 8px; min-height: 8px; border-radius: 6px; }
 #sidebarContents {
     padding: 6px;
 }
+
+/* Study redesign: scrollbars and page previews */
+scrollbar {
+    background-color: transparent;
+}
+scrollbar slider {
+    background-color: #c6cddb;
+    border-radius: 8px;
+    border: none;
+    min-width: 9px;
+    min-height: 9px;
+}
+scrollbar slider:hover {
+    background-color: #9aa6bd;
+}
+scrollbar slider:active {
+    background-color: @study_accent;
+}
+#sidebarContents viewport {
+    background-color: transparent;
+}

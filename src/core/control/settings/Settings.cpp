@@ -259,9 +259,9 @@ void Settings::loadDefault() {
     /**
      * Stabilizer related settings
      */
-    this->stabilizerAveragingMethod = StrokeStabilizer::AveragingMethod::NONE;
+    this->stabilizerAveragingMethod = StrokeStabilizer::AveragingMethod::ARITHMETIC;
     this->stabilizerPreprocessor = StrokeStabilizer::Preprocessor::NONE;
-    this->stabilizerBuffersize = 20;
+    this->stabilizerBuffersize = 30;
     this->stabilizerSigma = 0.5;
     this->stabilizerDeadzoneRadius = 1.3;
     this->stabilizerCuspDetection = true;
